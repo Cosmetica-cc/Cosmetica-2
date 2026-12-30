@@ -33,7 +33,7 @@ dependencies {
     // Cosmetica Core
     include(implementation "cc.cosmetica:cosmetica-core-fabric:${rootProject.core_version}-${rootProject.minecraft_version}")
     // Kupe
-    include(implementation "cc.cosmetica:kupe-fabric:${rootProject.kupe_version}-${rootProject.minecraft_version}")
+    include(implementation "cc.cosmetica:kupe-fabric:${rootProject.kupe_version}")
     // Webp Support
     include(implementation "com.twelvemonkeys.imageio:imageio-webp:${rootProject.imaging_version}")
     include "com.twelvemonkeys.imageio:imageio-core:${rootProject.imaging_version}"

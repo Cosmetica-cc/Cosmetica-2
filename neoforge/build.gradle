@@ -38,7 +38,7 @@ dependencies {
     // Cosmetica Core
     implementation "cc.cosmetica:cosmetica-core-neoforge:${coreVersion}-${rootProject.minecraft_version}"
     // Kupe Core
-    implementation "cc.cosmetica:kupe-neoforge:${rootProject.kupe_version}-${rootProject.minecraft_version}"
+    implementation "cc.cosmetica:kupe-neoforge:${rootProject.kupe_version}"
     // Webp Support
     implementation "com.twelvemonkeys.imageio:imageio-webp:${rootProject.imaging_version}"
 
@@ -47,7 +47,7 @@ dependencies {
 
     // jarJar core and kupe
     include "cc.cosmetica:cosmetica-core-neoforge:${coreVersion}-${rootProject.minecraft_version}"
-    include "cc.cosmetica:kupe-neoforge:${rootProject.kupe_version}-${rootProject.minecraft_version}"
+    include "cc.cosmetica:kupe-neoforge:${rootProject.kupe_version}"
     // Shadow twelvemonkeys
     shadow "com.twelvemonkeys.imageio:imageio-core:${rootProject.imaging_version}"
     shadow "com.twelvemonkeys.imageio:imageio-webp:${rootProject.imaging_version}"
