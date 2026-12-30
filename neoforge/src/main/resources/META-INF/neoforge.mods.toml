@@ -23,7 +23,7 @@ side = "BOTH"
 [[dependencies.cosmetica]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.3,26.4)"
 ordering = "NONE"
 side = "BOTH"
 
