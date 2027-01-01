@@ -31,7 +31,7 @@ public class GuiUtils {
 
     public static void playClick() {
         Minecraft.getInstance().getSoundManager().play(
-                SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
+                SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK)
         );
     }
 

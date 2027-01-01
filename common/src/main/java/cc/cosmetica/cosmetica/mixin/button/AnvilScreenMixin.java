@@ -19,6 +19,7 @@ package cc.cosmetica.cosmetica.mixin.button;
 import cc.cosmetica.core.impl.Logging;
 import cc.cosmetica.cosmetica.Cosmetica;
 import cc.cosmetica.cosmetica.gui.OutfitSelectAnvilScreen;
+import cc.cosmetica.cosmetica.gui.widget.VanillaInjectedButton;
 import cc.cosmetica.cosmetica.settings.CosmeticaSettings;
 import cc.cosmetica.cosmetica.util.CosmeticaLogCategory;
 import cc.cosmetica.kupe.api.Canvas;
@@ -68,7 +69,7 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
         int originX = (this.width - this.imageWidth) / 2;
         int originY = (this.height - this.imageHeight) / 2;
 
-        this.cosmetica$button = this.addRenderableWidget(new Button(
+        this.cosmetica$button = this.addRenderableWidget(new VanillaInjectedButton(
                 originX - 27,
                 originY + 46,
                 20,
@@ -79,7 +80,9 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
         )
         {
             @Override
-            public void extractContents(GuiGraphicsExtractor stack, int mouseX, int mouseY, float partialTick) {
+            public void extractContents(GuiGraphicsExtractor stack) {
+                final float partialTick = stack.partialTicks();
+
                 if (this.visible) {
                     Canvas canvas = new PoseCanvas(stack, Minecraft.getInstance(), null, partialTick);
 
@@ -94,14 +97,14 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
         });
 
         Item item = this.menu.getSlot(0).getItem().getItem();
-        this.cosmetica$button.visible = item == Items.NAME_TAG || item == Items.ARMOR_STAND;
+        this.cosmetica$button.setVisible(item == Items.NAME_TAG || item == Items.ARMOR_STAND);
         this.cosmetica$button.active = !Cosmetica.OWN_OUTFITS.peek().isEmpty();
     }
 
     @Inject(at = @At("RETURN"), method = "slotChanged")
     private void onSlotChanged(AbstractContainerMenu menu, int i, ItemStack itemStack, CallbackInfo ci) {
         if (i == 0 && CosmeticaSettings.SHOW_ANVIL_BUTTON.peek()) {
-            this.cosmetica$button.visible = itemStack.getItem() == Items.NAME_TAG || itemStack.getItem() == Items.ARMOR_STAND;
+            this.cosmetica$button.setVisible(itemStack.getItem() == Items.NAME_TAG || itemStack.getItem() == Items.ARMOR_STAND);
             this.cosmetica$button.active = !Cosmetica.OWN_OUTFITS.peek().isEmpty();
         }
     }

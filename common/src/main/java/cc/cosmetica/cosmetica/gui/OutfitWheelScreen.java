@@ -76,8 +76,10 @@ public class OutfitWheelScreen extends Screen {
     private List<OutfitOption> options;
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        Canvas canvas = new PoseCanvas(graphics, this.minecraft, null, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        Canvas canvas = new PoseCanvas(graphics, this.minecraft, null, graphics.partialTicks());
+        final int mouseY = graphics.mouseY();
+        final int mouseX = graphics.mouseX();
 
         // Measurements
         final double centreX = this.width / 2.0;
